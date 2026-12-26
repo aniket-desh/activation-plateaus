@@ -1,0 +1,9 @@
+pair 0: forward vs Hugging Face 4.1e-07
+pair 60: forward vs Hugging Face 3.8e-07
+pair 127: forward vs Hugging Face 3.5e-07
+pair 0: derivative vs central difference, step 0.001: 1.8e-03
+pair 0: derivative vs central difference, step 1e-05: 1.8e-07
+pair 0: derivative vs central difference, step 1e-07: 1.3e-07
+pair 60: derivative vs central difference, step 0.001: 8.6e-03
+pair 60: derivative vs central difference, step 1e-05: 8.7e-07
+pair 60: derivative vs central difference, step 1e-07: 2.3e-07
