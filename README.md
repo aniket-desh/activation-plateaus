@@ -31,3 +31,13 @@ uv run experiments/01_interpolation/plot.py                  # writes figures/in
 ```
 
 The run downloads 3.2 GB of weights the first time and then takes about 20 seconds on 4 CPU threads.
+
+## 2. How sharpening scales with depth (GPT-2 Large)
+
+![Transition width against depth](experiments/02-depth-scaling/figures/gpt2-large-slerp-path.png)
+
+Over 128 WikiText-2 prompt pairs, the 10–90% transition width of the path length falls from 0.80 to 0.076 across the 35
+blocks after the patch, but the sharpening slows with depth. The exponential law that fits GPT-2 Small's 11 blocks doesn't
+predict the later blocks of GPT-2 Large on this measure, and a power law with a shifted origin does much better. All laws are
+fitted to the filled points only. The [write-up](experiments/02-depth-scaling/README.md) covers the other measures, one of
+which narrowly passes the exponential, and the limits of the result.

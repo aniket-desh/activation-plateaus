@@ -146,6 +146,7 @@ def main():
     parser.add_argument("--stride", type=int, default=1, help="use every n-th alpha, to test grid resolution")
     parser.add_argument("--metric", choices=["path", "endpoint"], default="path")
     parser.add_argument("--split", type=int, help="last depth used to fit the extrapolation; default: half the depths")
+    parser.add_argument("--max-depth", type=int, help="ignore deeper blocks (exploratory)")
     args = parser.parse_args()
 
     run = np.load(args.run)
@@ -153,7 +154,7 @@ def main():
     widths = dict(path=path_width(speed[..., 1:] + speed[..., :-1]), endpoint=quantile_width(D),
                   chord=path_width(run["chord"]))
     W_all = widths[args.metric]
-    W, W_ln_f = W_all[:, :-1], W_all[:, -1]  # depths 0..n-1, then after the final LayerNorm
+    W, W_ln_f = W_all[:, :-1][:, : args.max_depth and args.max_depth + 1], W_all[:, -1]  # depths 0..n-1, then after the final LayerNorm
     n_pairs, n = len(W), W.shape[1] - 1
     L, Y = np.arange(1, n + 1), np.log(W[:, 1:])
     ids = np.random.default_rng(1907).integers(0, n_pairs, size=(3000, n_pairs))

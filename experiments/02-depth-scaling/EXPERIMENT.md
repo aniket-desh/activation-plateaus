@@ -1,7 +1,7 @@
 ---
 name: 02-depth-scaling
 title: Does GPT-2 Large sharpen exponentially over 35 blocks?
-status: approved
+status: done
 gpu: NVIDIA GeForce RTX 4090
 count: 1
 min_gpu_gb:
@@ -11,6 +11,9 @@ disk_gb: 50
 data:
 secrets:
 approved_utc: 2026-12-26T10:49:49Z
+result: not-supported
+finished_utc: 2026-12-26T11:02:03Z
+writeup: experiments/02-depth-scaling/README.md
 ---
 
 # Does GPT-2 Large sharpen exponentially over 35 blocks?
@@ -120,10 +123,16 @@ Re-check of the revision: ready to run. Its new P2, that the secondary fits' gri
 
 ## Amendments
 
-- **2026-12-26 10:56 UTC, before looking at any widths:** the grid gate failed. Against 1,025 alphas on 16 pairs, the 257-alpha run's late log widths differ by 0.082 at the 95th percentile, over the 0.05 limit. As planned above, the primary is rerun on all pairs with 1,025 alphas and replaces the 257-alpha run. The linear run is also repeated with 1,025 alphas (`gpt2-large-linear-1025-full.npz`), because it has the same problem.
+- **2026-12-26, about 10:55 UTC, before looking at any widths:** the grid gate failed. Against 1,025 alphas on 16 pairs, the 257-alpha run's late log widths differ by 0.082 at the 95th percentile, over the 0.05 limit. As planned above, the primary is rerun on all pairs with 1,025 alphas and replaces the 257-alpha run. The linear run is also repeated with 1,025 alphas (`gpt2-large-linear-1025-full.npz`), because it has the same problem.
 
 <!-- Each change made during the run, with the time and the reason, recorded and committed before acting on it. -->
 
 ## Outcome
 
-Not run yet. Afterwards: one line per criterion with what was observed, the cost and runtime against the budget, and a link to the write-up. The write-up holds the detail; don't repeat it here.
+**Not supported.** The write-up is in [README.md](README.md).
+
+- **Held-out error at most 0.10:** not met. It was 0.544 on the main measure (slerp, path width).
+- **Exponential beats the three laws:** not met. The free power law beats it (0.357).
+- **Other combinations:** linear with path width and slerp with endpoint width also give "not supported". Linear with endpoint width gives "supported" (0.094).
+- **Gates:** the grid gate failed at 257 alphas. The reruns at 1,025 alphas pass, and so do the precision and endpoint gates.
+- **Cost:** $0.12 of the $1 limit, with the worker up for about 8 minutes of the 1-hour cap.

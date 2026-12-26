@@ -10,7 +10,7 @@ import numpy as np
 from analyze import fit, predictor
 
 LAWS = {"exponential": ("exponential", "#2a78d6"), "power": ("power law", "#eb6834"),
-        "inverse_sqrt": (r"$L^{-1/2}$", "#1baf7a")}
+        "inverse_sqrt": (r"$L^{-1/2}$", "#1baf7a"), "shifted_power": ("shifted power law", "#4a3aa7")}
 
 source = Path(sys.argv[1])
 s = json.loads(source.read_text())
@@ -26,8 +26,12 @@ mpl.rcParams.update({
 fig, axes = plt.subplots(1, 2, figsize=(5.5, 2.4), sharey=True, layout="constrained")
 for ax in axes:
     for law, (label, color) in LAWS.items():
-        a, b = fit(law, L[:split], np.log(W[None, :split]))
-        curve = np.exp(a + b * predictor(law, L))
+        if law == "shifted_power":
+            shape = -s["extrapolation_secondary"][law]["beta"] * np.log(L + s["extrapolation_secondary"][law]["L0"])
+            curve = np.exp(shape + (np.log(W) - shape)[:split].mean())
+        else:
+            a, b = fit(law, L[:split], np.log(W[None, :split]))
+            curve = np.exp(a + b * predictor(law, L))
         ax.plot(L[:split], curve[:split], color=color, lw=1.4, label=label)
         ax.plot(L[split - 1:], curve[split - 1:], color=color, lw=1.4, ls=(0, (3, 1.5)))
     for part, face in ((L <= split, "0.15"), (L > split, "white")):
@@ -43,7 +47,7 @@ axes[0].set_ylim(0.75 * low, 1.0)
 xticks = [t for t in (1, 2, 5, 10, 20, 35) if t <= L[-1]]
 axes[1].set_xticks(xticks, xticks)
 axes[0].set_ylabel("transition width")
-axes[0].legend(frameon=False, handlelength=1.5, loc="lower left")
+axes[0].legend(frameon=False, handlelength=1.5, loc="lower left", fontsize=7, labelspacing=0.3)
 
 out = source.parent.parent / "figures"
 out.mkdir(exist_ok=True)
