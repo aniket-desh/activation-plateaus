@@ -59,7 +59,7 @@ def three_parameter_laws(L_fit, Y_fit, L):
     Returns {law: (prediction, parameters fitted to the first curve)}.
 
     shifted_power  A (L + L0)^-beta: grid over L0, least squares for the rest. L0 -> infinity is an exponential.
-    floor          A (exp(-kL) + c), which levels off at W = A c: grid over k and c, least squares for A.
+    floor          A (exp(-kL) + c), which levels off at W = A c: grid over k and c, least squares for A, then refinement.
     """
     Yc, mean = Y_fit - Y_fit.mean(1, keepdims=True), Y_fit.mean(1, keepdims=True)
 
@@ -71,15 +71,35 @@ def three_parameter_laws(L_fit, Y_fit, L):
     b = slope[np.arange(len(Yc)), best][:, None]
     shifted = mean + b * (np.log(L + L0[best]) - x[best].mean(1, keepdims=True))
 
-    k, c = (g.reshape(-1, 1) for g in np.meshgrid(np.geomspace(0.005, 1, 600),
-                                                  np.concatenate([[0], np.geomspace(1e-3, 30, 150)])))
-    g = np.log(np.exp(-k * L_fit) + c)
-    gc = g - g.mean(1, keepdims=True)
+    k, c = (g.reshape(-1, 1) for g in np.meshgrid(np.geomspace(0.005, 1, 300),
+                                                  np.concatenate([[0], np.geomspace(1e-3, 30, 100)])))
+
+    def centered(k, c, L):
+        g = np.log(np.exp(-k * L) + c)
+        return g - g.mean(1, keepdims=True)
+
+    gc = centered(k, c, L_fit)
     size = (gc**2).sum(1)
-    best_floor = np.concatenate([(size - 2 * part @ gc.T).argmin(1) for part in np.array_split(Yc, len(Yc) // 200 + 1)])
-    floor = mean + np.log(np.exp(-k[best_floor] * L) + c[best_floor]) - g[best_floor].mean(1, keepdims=True)
+    start = np.concatenate([(size - 2 * part @ gc.T).argmin(1) for part in np.array_split(Yc, len(Yc) // 200 + 1)])
+    k, c = k[start], c[start]
+    # Refine the grid optimum by damped Gauss-Newton, keeping only steps that reduce the error.
+    sse, damping = ((Yc - centered(k, c, L_fit)) ** 2).sum(1), np.full(len(Yc), 1e-3)
+    for _ in range(60):
+        decay = np.exp(-k * L_fit)
+        J = np.stack([-L_fit * decay / (decay + c), 1 / (decay + c)], -1)
+        J -= J.mean(1, keepdims=True)
+        H, r = J.transpose(0, 2, 1) @ J, Yc - centered(k, c, L_fit)
+        H = H + damping[:, None, None] * H * np.eye(2)
+        step = np.linalg.solve(H, J.transpose(0, 2, 1) @ r[..., None])
+        k_new, c_new = np.clip(k + step[:, 0], 1e-4, 3), np.maximum(c + step[:, 1], 0)
+        sse_new = ((Yc - centered(k_new, c_new, L_fit)) ** 2).sum(1)
+        better = sse_new < sse
+        k, c = np.where(better[:, None], k_new, k), np.where(better[:, None], c_new, c)
+        sse, damping = np.where(better, sse_new, sse), np.where(better, damping / 5, damping * 5).clip(1e-12, 1e6)
+    g = np.log(np.exp(-k * L_fit) + c)
+    floor = mean + np.log(np.exp(-k * L) + c) - g.mean(1, keepdims=True)
     return dict(shifted_power=(shifted, dict(L0=float(L0[best[0], 0]), beta=float(-b[0, 0]))),
-                floor=(floor, dict(k=float(k[best_floor[0], 0]), c=float(c[best_floor[0], 0]))))
+                floor=(floor, dict(k=float(k[0, 0]), c=float(c[0, 0]))))
 
 
 def rms(x):
