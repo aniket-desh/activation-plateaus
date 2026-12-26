@@ -120,7 +120,7 @@ Re-check of the revision: ready to run. Its new P2, that the secondary fits' gri
 
 ## Amendments
 
-None.
+- **2026-12-26 10:56 UTC, before looking at any widths:** the grid gate failed. Against 1,025 alphas on 16 pairs, the 257-alpha run's late log widths differ by 0.082 at the 95th percentile, over the 0.05 limit. As planned above, the primary is rerun on all pairs with 1,025 alphas and replaces the 257-alpha run. The linear run is also repeated with 1,025 alphas (`gpt2-large-linear-1025-full.npz`), because it has the same problem.
 
 <!-- Each change made during the run, with the time and the reason, recorded and committed before acting on it. -->
 
