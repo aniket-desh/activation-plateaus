@@ -1,0 +1,33 @@
+# Activation plateaus
+
+How activation plateaus form and sharpen across transformer depth.
+
+## 1. Interpolating between two last words (GPT-2 Large)
+
+![Relative distance against interpolation coefficient](experiments/01_interpolation/figures/interpolation.png)
+
+Each panel compares two prompts that differ only in their last word. We take the last-token residual stream
+after the first block for both prompts, $h_A$ and $h_B$, interpolate between them with coefficient $\alpha$, patch
+the result back in, and run the remaining 35 blocks. Curves show the relative distance
+
+$$D_L(\alpha) = \frac{\lVert h_L(\alpha)-h_L(0)\rVert}{\lVert h_L(\alpha)-h_L(0)\rVert + \lVert h_L(\alpha)-h_L(1)\rVert}$$
+
+after $L$ further blocks, before the final LayerNorm. The top row changes to an unrelated word and the bottom row to a
+similar one. The interpolation is spherical in direction and linear in norm.
+
+For the unrelated words the response sharpens into two plateaus with a narrow boundary: the 10–90% width of $D_L$
+falls from 0.80 at the patch to 0.06–0.18 after the last block. For the similar words it only falls to 0.61–0.69.
+Linear interpolation gives nearly the same final widths (0.07–0.18 and 0.58–0.69). These are six hand-picked pairs, so
+they illustrate the effect and don't estimate how common it is.
+
+The setup follows [Shinkle and Heimersheim (2025)](https://www.lesswrong.com/posts/WMfSbt7AAcJdHzysB/activation-plateaus-where-and-how-they-emerge),
+but uses the unmodified Hugging Face weights and no BOS token.
+
+```bash
+uv sync
+uv run experiments/01_interpolation/run.py                   # writes results/slerp.npz; uses a GPU if there is one
+uv run experiments/01_interpolation/run.py --interp linear   # writes results/linear.npz
+uv run experiments/01_interpolation/plot.py                  # writes figures/interpolation.{pdf,png}
+```
+
+The run downloads 3.2 GB of weights the first time and then takes about 20 seconds on 4 CPU threads.
