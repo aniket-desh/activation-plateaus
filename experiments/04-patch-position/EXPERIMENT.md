@@ -103,7 +103,7 @@ What the write-up may say:
 - Distance and the current width of the transition move together here, so a verdict for distance doesn't separate them.
 - The errors from block 0, of every single (p, q) and of the unchanged baseline are all reported. So is the same analysis with the endpoint-distance width. If that gives a different verdict, the headline says that the result depends on the width definition.
 
-**Run failed:** non-finite values, or more than one of the six main patch positions still failing its gates after the fix below. With one position missing, the verdict comes from the other five and the write-up says which is missing. The gates need a relative endpoint error of at most 1e-5, and differences in log width with median at most 0.01 and 95th percentile at most 0.05, both between the full alpha grid and every second point and, for block 0, against the earlier run.
+**Run failed:** non-finite values, or more than one of the six main patch positions still failing its gates after the fix below. With one position missing, the verdict comes from the other five and the write-up says which is missing. Any claim above that needs a missing patch is not made. The gates need a relative endpoint error of at most 1e-5, and differences in log width with median at most 0.01 and 95th percentile at most 0.05, both between the full alpha grid and every second point and, for block 0, against the earlier run.
 
 ## Time and cost
 
@@ -113,8 +113,9 @@ About 5 minutes of setup and downloading, and about 5 minutes of compute: the ea
 
 - **A grid gate fails for patch P:** `mkdir -p runs/04-patch-position/failed`, move `patch-P.npz` there, rerun with `--n-alpha 4097 --out runs/04-patch-position/patch-P.npz`, and repeat the gates. `analyze.py` refuses two files for one patch.
 - **An endpoint gate fails for patch P:** the same, with `--dtype float64` in place of the finer grid.
-- **The comparison with the earlier run fails for block 0 while its other gates pass:** stop and report. It would mean that the two experiments don't measure the same thing.
+- **The comparison with the earlier run fails for block 0 while its other gates pass:** stop and report. It would mean that the two experiments don't measure the same thing, so the result is recorded as `failed`.
 - **Less than 15 minutes left before the cap:** start no more reruns. A position that still fails counts as missing.
+- **Any run that errors:** the loop stops there. After the fix, run that position and then the ones that haven't run yet.
 - **Out of memory:** rerun that position with `--n-alpha 1025` and report it.
 - **Download error:** retry up to three times. **An error in this folder's scripts:** fix it, record it under Amendments, and rerun. **An error in `experiments/02-depth-scaling/run.py`:** stop and report, because it is shared with the earlier experiment.
 - **What survives a stop:** each run saves its file when it ends, so a stopped worker loses at most the run in progress.
@@ -126,7 +127,7 @@ The pairs, the seven patch positions, the predictions, the three pools and which
 
 ## Questions asked before launch
 
-Whether to run this sweep on one RTX 4090 with a one-hour cap and a $1 limit: **not yet answered.** Before approval, the planning session replaces this line with the user's answer. Until then this definition stays a draft.
+Whether to run this sweep on one RTX 4090 with a one-hour cap and a $1 limit: **not yet answered.** Before approving, whoever approves this replaces this line with the user's answer. Until then this definition stays a draft.
 
 ## Review
 
@@ -139,6 +140,8 @@ By the `experiment-reviewer` agent, on the draft. All findings were accepted.
 - **P1, no rule for a missing patch position:** one may be missing. Block 0 is now excluded by number and not as "the earliest file".
 - **P1, the run depended on an uncommitted change to `run.py`:** committed with this definition, with a rule for errors in it.
 - **P2:** the repeat of the known case is now a gate, the synthetic check is saved, verdicts are mapped to results, and the pilot agreement is stated exactly.
+
+Re-check of the revision: ready to run once the user says yes. Three gaps in the failure rules (a claim whose patch is missing, what to record if block 0 disagrees with the earlier run, and what to do after one run errors) were then filled.
 
 ## Amendments
 

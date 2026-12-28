@@ -20,6 +20,9 @@ falls from 0.80 at the patch to 0.06–0.18 after the last block. For the simila
 Linear interpolation gives nearly the same final widths (0.07–0.18 and 0.58–0.69). These are six hand-picked pairs, so
 they illustrate the effect and don't estimate how common it is.
 
+The unrelated words here (in, of, was) are also a different part of speech, and two of the three don't fit their sentence, so
+this figure can't say whether meaning or grammar makes the boundary sharp. Experiment 3 compares only nouns.
+
 The setup follows [Shinkle and Heimersheim (2025)](https://www.lesswrong.com/posts/WMfSbt7AAcJdHzysB/activation-plateaus-where-and-how-they-emerge),
 but uses the unmodified Hugging Face weights and no BOS token.
 
@@ -41,3 +44,17 @@ blocks after the patch, but the sharpening slows with depth. The exponential law
 predict the later blocks of GPT-2 Large on this measure, and a power law with a shifted origin does much better. All laws are
 fitted to the filled points only. The [write-up](experiments/02-depth-scaling/README.md) covers the other measures, one of
 which narrowly passes the exponential, and the limits of the result.
+
+## 3. Does plateau width track word similarity? (GPT-2 Large)
+
+![Transition width and human similarity](experiments/03-semantic-similarity/figures/thinking.png)
+
+Partly. Over 642 pairs of nouns with human similarity ratings, more similar pairs have wider transitions (Spearman
+correlation 0.46), about as strong a link as word2vec has with the same ratings (0.44). The cosine of GPT-2's static token
+embeddings does better (0.54) at almost no cost, and width correlates more strongly with word frequency (−0.67) than with the ratings. The
+[write-up](experiments/03-semantic-similarity/README.md) has the tests of what width adds.
+
+## 4. Patch position (planned)
+
+A [sweep over patch positions](experiments/04-patch-position/EXPERIMENT.md) in GPT-2 Large will test whether sharpening follows
+the distance from the patch or the position in the model. It has been drafted and tested on GPT-2 Small, and not yet run.
