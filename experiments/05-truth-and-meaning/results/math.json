@@ -1,0 +1,55 @@
+{
+ "model": "openai-community/gpt2-large",
+ "revision": "32b71b12589c2f8d625668d2335a01cac3249519",
+ "prompts": [
+  [
+   "Two plus two equals four",
+   "Two plus two equals five"
+  ],
+  [
+   "Two plus three equals four",
+   "Two plus three equals five"
+  ],
+  [
+   "Two plus seven equals four",
+   "Two plus seven equals five"
+  ],
+  [
+   "Two plus two equals four",
+   "Two plus two equals nine"
+  ],
+  [
+   "Two plus three equals four",
+   "Two plus three equals nine"
+  ],
+  [
+   "Two plus seven equals four",
+   "Two plus seven equals nine"
+  ],
+  [
+   "Two plus two equals four",
+   "Two plus two equals dog"
+  ],
+  [
+   "Two plus three equals four",
+   "Two plus three equals dog"
+  ],
+  [
+   "Two plus seven equals four",
+   "Two plus seven equals dog"
+  ]
+ ],
+ "n_alpha": 65,
+ "last_token_angle_at_patch_deg": [
+  27.223339586130745,
+  26.264192287641546,
+  26.66229783961531,
+  35.91188967790364,
+  34.72666012580761,
+  33.918778695737224,
+  65.94207166020591,
+  66.25632179956837,
+  66.12095383229504
+ ],
+ "max_relative_endpoint_error": 1.2027381899315515e-06
+}

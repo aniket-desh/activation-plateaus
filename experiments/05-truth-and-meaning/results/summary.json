@@ -1,0 +1,384 @@
+{
+ "numbers": {
+  "n_pairs": 28,
+  "n_contexts": 7,
+  "answers": {
+   "Two plus two equals": "four",
+   "Two plus three equals": "five",
+   "Two plus four equals": "six",
+   "Two plus five equals": "seven",
+   "Three plus one equals": "four",
+   "Three plus two equals": "five",
+   "Four plus one equals": "five"
+  },
+  "mean_width_with_true": 0.6425170534758776,
+  "mean_width_without": 0.6445102286063068,
+  "truth_effect": 0.000474224477188423,
+  "truth_effect_on_angle_deg": -0.10905365862655202,
+  "permutation_p": 0.9458655562165378,
+  "permutation_95": [
+   -0.010882096307162073,
+   0.01883085288515576
+  ],
+  "effect_per_context": {
+   "Two plus two equals": -0.015079878464362994,
+   "Two plus three equals": 0.013130068851388517,
+   "Two plus four equals": 0.006258459884405073,
+   "Two plus five equals": 0.009730649767136598,
+   "Three plus one equals": -0.0069221090807559185,
+   "Three plus two equals": 0.0068890974751120325,
+   "Four plus one equals": -0.011373858681999877
+  },
+  "answer_ranked_first": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "answer_probability": [
+   0.3579687678842512,
+   0.2711651143250952,
+   0.13659991780016442,
+   0.1765543832940554,
+   0.25010474634600977,
+   0.2613953734415397,
+   0.27896890395662605
+  ]
+ },
+ "capitals": {
+  "n_pairs": 28,
+  "n_contexts": 8,
+  "answers": {
+   "The capital of France is": "Paris",
+   "The capital of Italy is": "Rome",
+   "The capital of Germany is": "Berlin",
+   "The capital of Spain is": "Madrid",
+   "The capital of Russia is": "Moscow",
+   "The capital of Japan is": "Tokyo",
+   "The capital of Greece is": "Athens",
+   "The capital of Austria is": "Vienna"
+  },
+  "mean_width_with_true": 0.6691107620259312,
+  "mean_width_without": 0.6700543555209144,
+  "truth_effect": -0.0009435934949831257,
+  "truth_effect_on_angle_deg": -0.2134635289781635,
+  "permutation_p": 0.772245550889822,
+  "permutation_95": [
+   -0.006590948695855699,
+   0.00628478480543323
+  ],
+  "effect_per_context": {
+   "The capital of France is": -0.0037868903533853446,
+   "The capital of Italy is": -0.017549782489594955,
+   "The capital of Germany is": 0.00687632051035776,
+   "The capital of Spain is": -0.01932922583986231,
+   "The capital of Russia is": -0.020531246843468975,
+   "The capital of Japan is": 0.02348407191166811,
+   "The capital of Greece is": 0.020476554611318656,
+   "The capital of Austria is": 0.0028114505331020556
+  },
+  "answer_ranked_first": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "answer_probability": [
+   0.07206104784653672,
+   0.25887433328192416,
+   0.0907944348283129,
+   0.1476465459055381,
+   0.19525984994845239,
+   0.4131858502418433,
+   0.07448764889655009,
+   0.519005275386802
+  ]
+ },
+ "nouns": {
+  "mammal": {
+   "n": 15,
+   "width": {
+    "My favorite animal is the": 0.6118673412047215,
+    "She was thinking about the": 0.5802041639520397
+   },
+   "angle_deg": {
+    "My favorite animal is the": 59.18987217331424,
+    "She was thinking about the": 60.11181764031956
+   }
+  },
+  "animal": {
+   "n": 36,
+   "width": {
+    "My favorite animal is the": 0.5673102692148907,
+    "She was thinking about the": 0.5878221897745354
+   },
+   "angle_deg": {
+    "My favorite animal is the": 67.14442598177044,
+    "She was thinking about the": 67.51709729578334
+   }
+  },
+  "object": {
+   "n": 36,
+   "width": {
+    "My favorite animal is the": 0.3591401701083228,
+    "She was thinking about the": 0.3676292153207593
+   },
+   "angle_deg": {
+    "My favorite animal is the": 66.89167156360752,
+    "She was thinking about the": 67.31620418444389
+   }
+  },
+  "abstract": {
+   "n": 36,
+   "width": {
+    "My favorite animal is the": 0.29615623785751755,
+    "She was thinking about the": 0.28121359707719984
+   },
+   "angle_deg": {
+    "My favorite animal is the": 71.62580628832833,
+    "She was thinking about the": 71.59162857114445
+   }
+  },
+  "rare object": {
+   "n": 36,
+   "width": {
+    "My favorite animal is the": 0.43822930090586826,
+    "She was thinking about the": 0.49688006184213623
+   },
+   "angle_deg": {
+    "My favorite animal is the": 71.5180551089122,
+    "She was thinking about the": 71.75580483017549
+   }
+  },
+  "rare abstract": {
+   "n": 36,
+   "width": {
+    "My favorite animal is the": 0.4234491138904175,
+    "She was thinking about the": 0.3622293115365902
+   },
+   "angle_deg": {
+    "My favorite animal is the": 74.6577705482073,
+    "She was thinking about the": 74.57534726804367
+   }
+  },
+  "width in 'My favorite animal is the'": {
+   "patch angle": {
+    "r2": 0.07365141522637608,
+    "coefficients": [
+     -0.005905242275055825
+    ]
+   },
+   "patch angle + frequency": {
+    "r2": 0.7165439637188621,
+    "coefficients": [
+     -0.01420931413542735,
+     0.062278906781226676,
+     0.10646517239726734
+    ]
+   },
+   "patch angle + frequency + kind": {
+    "r2": 0.837283889171554,
+    "coefficients": [
+     -0.002593815850926439,
+     0.0506118241369742,
+     0.06486905198310881,
+     -0.08101773692533516,
+     -0.1813052410877025,
+     -0.23077650031405758
+    ]
+   },
+   "both angles + frequency": {
+    "r2": 0.8328110635203674,
+    "coefficients": [
+     -0.006618156776428765,
+     -0.007198151135047555,
+     0.05523796066597831,
+     0.07326047597186425
+    ]
+   },
+   "both angles + frequency + kind": {
+    "r2": 0.875293014645409,
+    "coefficients": [
+     -0.0019499352319871854,
+     -0.00672723028741524,
+     0.04982164143662347,
+     0.06290258395464308,
+     -0.04148610699682388,
+     -0.046476686924990004,
+     -0.10785317886980565
+    ]
+   },
+   "mean width by second word": {
+    "animal": {
+     "whale": 0.5865720107995003,
+     "spider": 0.5443707436233843,
+     "snake": 0.5352867677717725,
+     "shark": 0.5724806322503638,
+     "eagle": 0.6147693167317759,
+     "bee": 0.5503821441125473
+    },
+    "object": {
+     "table": 0.3069305393361821,
+     "chair": 0.4558573183577889,
+     "car": 0.33944753551960183,
+     "lamp": 0.4124033893887231,
+     "phone": 0.3430222247933978,
+     "book": 0.2971800132542429
+    },
+    "abstract": {
+     "democracy": 0.3267899960317522,
+     "justice": 0.3014638678440094,
+     "theory": 0.26715428544514525,
+     "freedom": 0.3399556899843752,
+     "logic": 0.2816560716807136,
+     "truth": 0.25991751615910946
+    },
+    "rare object": {
+     "needle": 0.4504130824372266,
+     "bucket": 0.43459228594042615,
+     "carpet": 0.4496009423006879,
+     "lamp": 0.41240344475949503,
+     "spoon": 0.4682426220634275,
+     "curtain": 0.41412342793394624
+    },
+    "rare abstract": {
+     "morality": 0.39450359624313847,
+     "curiosity": 0.3653773527811737,
+     "irony": 0.39791081631944575,
+     "destiny": 0.46910426099843133,
+     "secrecy": 0.4546869791478476,
+     "nostalgia": 0.4591116778524678
+    }
+   },
+   "animal - object": {
+    "gap": 0.20817009910656792,
+    "exact_p": 0.0021645021645021645
+   },
+   "animal - abstract": {
+    "gap": 0.2711540313573732,
+    "exact_p": 0.0021645021645021645
+   },
+   "animal - rare object": {
+    "gap": 0.12908096830902244,
+    "exact_p": 0.0021645021645021645
+   },
+   "animal - rare abstract": {
+    "gap": 0.1438611553244732,
+    "exact_p": 0.0021645021645021645
+   }
+  },
+  "width in 'She was thinking about the'": {
+   "patch angle": {
+    "r2": 0.0729636862495332,
+    "coefficients": [
+     -0.006919407739944749
+    ]
+   },
+   "patch angle + frequency": {
+    "r2": 0.7541964222152748,
+    "coefficients": [
+     -0.017249635733991207,
+     0.08962089826018767,
+     0.11730604132948996
+    ]
+   },
+   "patch angle + frequency + kind": {
+    "r2": 0.9154540662703468,
+    "coefficients": [
+     -0.0049068960456207285,
+     0.07492729418190834,
+     0.07920221338905571,
+     -0.031185639687431543,
+     -0.10566186851525655,
+     -0.2184571809237594
+    ]
+   },
+   "both angles + frequency": {
+    "r2": 0.8497972823666003,
+    "coefficients": [
+     -0.006429048055021303,
+     -0.014283629927420225,
+     0.07892179808792381,
+     0.08287175734798309
+    ]
+   },
+   "both angles + frequency + kind": {
+    "r2": 0.9250543791701158,
+    "coefficients": [
+     -0.003524419467315196,
+     -0.006074019815300436,
+     0.07351360001483255,
+     0.07576909505690203,
+     -0.013171332899582142,
+     -0.060175080992449795,
+     -0.1579023918072115
+    ]
+   },
+   "mean width by second word": {
+    "animal": {
+     "whale": 0.5948313964745652,
+     "spider": 0.5782018399325858,
+     "snake": 0.5851010165383334,
+     "shark": 0.5912073075667105,
+     "eagle": 0.6047871956472409,
+     "bee": 0.5728043824877774
+    },
+    "object": {
+     "table": 0.33039053639314386,
+     "chair": 0.42505196009387886,
+     "car": 0.3606075238275435,
+     "lamp": 0.508143203805968,
+     "phone": 0.2994485266996025,
+     "book": 0.2821335411044191
+    },
+    "abstract": {
+     "democracy": 0.3153889898746223,
+     "justice": 0.2752007006240185,
+     "theory": 0.22930109652581201,
+     "freedom": 0.27732395948114424,
+     "logic": 0.31491602612299424,
+     "truth": 0.275150809834608
+    },
+    "rare object": {
+     "needle": 0.4737559506159346,
+     "bucket": 0.5010136671168066,
+     "carpet": 0.47128879007171287,
+     "lamp": 0.5081432254781245,
+     "spoon": 0.520847138619109,
+     "curtain": 0.5062315991511294
+    },
+    "rare abstract": {
+     "morality": 0.349043325528293,
+     "curiosity": 0.37702334618580263,
+     "irony": 0.3033378908991435,
+     "destiny": 0.40772396079373113,
+     "secrecy": 0.34386670799115654,
+     "nostalgia": 0.39238063782141475
+    }
+   },
+   "animal - object": {
+    "gap": 0.22019297445377634,
+    "exact_p": 0.0021645021645021645
+   },
+   "animal - abstract": {
+    "gap": 0.3066085926973357,
+    "exact_p": 0.0021645021645021645
+   },
+   "animal - rare object": {
+    "gap": 0.09094212793239947,
+    "exact_p": 0.0021645021645021645
+   },
+   "animal - rare abstract": {
+    "gap": 0.22559287823794533,
+    "exact_p": 0.0021645021645021645
+   }
+  }
+ }
+}

@@ -58,3 +58,13 @@ embeddings does better (0.54) at almost no cost, and width correlates more stron
 
 A [sweep over patch positions](experiments/04-patch-position/EXPERIMENT.md) in GPT-2 Large will test whether sharpening follows
 the distance from the patch or the position in the model. It has been drafted and tested on GPT-2 Small, and not yet run.
+
+## 5. Truth, meaning or grammar? (GPT-2 Large)
+
+![Arithmetic](experiments/05-truth-and-meaning/figures/math.png)
+
+After "Two plus two equals", *four → five* is as smooth as it is after sums where neither is right, while *four → dog* is sharp.
+Across 28 pairs of numbers and 28 pairs of capital cities, whether one word is the true answer has no detectable effect on the transition
+width (0.0005 and −0.0009, on widths of about 0.65). The kind of word does matter: *dog → table* is much sharper than *dog → spider*,
+though both are nouns equally far from *dog* at the patch. The [write-up](experiments/05-truth-and-meaning/README.md) has the
+controls for word frequency and context, and the same test on *river bank* and *savings bank*.

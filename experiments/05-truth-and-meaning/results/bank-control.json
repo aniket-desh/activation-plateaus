@@ -1,0 +1,60 @@
+{
+ "model": "openai-community/gpt2-large",
+ "revision": "32b71b12589c2f8d625668d2335a01cac3249519",
+ "prompts": [
+  [
+   "The river bank",
+   "The savings bank"
+  ],
+  [
+   "The river bank",
+   "The lake bank"
+  ],
+  [
+   "The river report",
+   "The savings report"
+  ],
+  [
+   "The river report",
+   "The lake report"
+  ],
+  [
+   "The river office",
+   "The savings office"
+  ],
+  [
+   "The river office",
+   "The lake office"
+  ],
+  [
+   "The river project",
+   "The savings project"
+  ],
+  [
+   "The river project",
+   "The lake project"
+  ],
+  [
+   "The river plan",
+   "The savings plan"
+  ],
+  [
+   "The river plan",
+   "The lake plan"
+  ]
+ ],
+ "n_alpha": 65,
+ "last_token_angle_at_patch_deg": [
+  12.885132742031715,
+  5.811227203611614,
+  7.727378002467294,
+  4.316511538137955,
+  7.734099778822086,
+  4.539928413563692,
+  9.058557924100404,
+  5.061597137758464,
+  12.141249075911752,
+  5.043153107989606
+ ],
+ "max_relative_endpoint_error": 0.0
+}

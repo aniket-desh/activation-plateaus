@@ -1,0 +1,40 @@
+{
+ "model": "openai-community/gpt2-large",
+ "revision": "32b71b12589c2f8d625668d2335a01cac3249519",
+ "prompts": [
+  [
+   "My favorite animal is the dog",
+   "My favorite animal is the cat"
+  ],
+  [
+   "My favorite animal is the dog",
+   "My favorite animal is the whale"
+  ],
+  [
+   "My favorite animal is the dog",
+   "My favorite animal is the spider"
+  ],
+  [
+   "My favorite animal is the dog",
+   "My favorite animal is the table"
+  ],
+  [
+   "My favorite animal is the dog",
+   "My favorite animal is the democracy"
+  ],
+  [
+   "My favorite animal is the dog",
+   "My favorite animal is the of"
+  ]
+ ],
+ "n_alpha": 65,
+ "last_token_angle_at_patch_deg": [
+  48.768844938255434,
+  70.36269390064507,
+  67.86543809879312,
+  68.25050292571605,
+  71.71568228999253,
+  62.76792026855671
+ ],
+ "max_relative_endpoint_error": 0.0
+}

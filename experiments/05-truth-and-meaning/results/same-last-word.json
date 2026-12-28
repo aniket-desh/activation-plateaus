@@ -1,0 +1,40 @@
+{
+ "model": "openai-community/gpt2-large",
+ "revision": "32b71b12589c2f8d625668d2335a01cac3249519",
+ "prompts": [
+  [
+   "The river bank",
+   "The savings bank"
+  ],
+  [
+   "Two plus two equals four",
+   "Two plus three equals four"
+  ],
+  [
+   "The capital of France is Paris",
+   "The capital of Italy is Paris"
+  ],
+  [
+   "The river bank",
+   "The lake bank"
+  ],
+  [
+   "Two plus five equals four",
+   "Two plus three equals four"
+  ],
+  [
+   "The capital of Spain is Paris",
+   "The capital of Italy is Paris"
+  ]
+ ],
+ "n_alpha": 65,
+ "last_token_angle_at_patch_deg": [
+  12.8851342104793,
+  3.4361479756338458,
+  3.3992160886723712,
+  5.811225997729347,
+  3.5005698183763996,
+  2.6509791150290174
+ ],
+ "max_relative_endpoint_error": 1.3889201682104613e-06
+}
