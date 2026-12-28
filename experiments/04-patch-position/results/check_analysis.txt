@@ -1,0 +1,5 @@
+distance only, slowing      -> distance (supported)           distance 0.001 (worst 0.002), position 0.362, unchanged 0.824; rate change -0.0375 [-0.0389 -0.0361]
+distance only, speeding up  -> distance (supported)           distance 0.001 (worst 0.002), position 0.208, unchanged 0.459; rate change +0.0237 [0.0228 0.0247]
+position only               -> position (not supported)       distance 0.280 (worst 0.459), position 0.002, unchanged 0.400; rate change -0.0331 [-0.0343 -0.0319]
+20% position                -> neither alone (not supported)  distance 0.094 (worst 0.152), position 0.248, unchanged 0.695; rate change -0.0371 [-0.0385 -0.0357]
+50% position                -> neither alone (not supported)  distance 0.192 (worst 0.306), position 0.125, unchanged 0.554; rate change -0.0353 [-0.0366 -0.034 ]

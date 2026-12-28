@@ -1,7 +1,7 @@
 """Measure how a residual-stream interpolation sharpens with depth, using exact directional derivatives.
 
-For each prompt pair, h_0(alpha) runs between the last-token residual streams of A and B after block 0. The remaining
-blocks give h_L(alpha), L = 0 (the patch) to n_blocks - 1, all before the final LayerNorm. Only the last token
+For each prompt pair, h_0(alpha) runs between the last-token residual streams of A and B after a chosen block (block 0
+by default). The later blocks give h_L(alpha), with L = 0 at the patch, all before the final LayerNorm. Only the last token
 changes and attention is causal, so the prefix keys and values are fixed and h_L is a function of h_0 alone.
 
 Saved per pair, depth and alpha:
@@ -69,13 +69,13 @@ def run_prompt(w, ids, heads, n_blocks):
     return torch.stack(stream), prefix
 
 
-def propagate(w, h, prefix, heads, n_blocks):
-    """Run last-token states h [alpha, d], given after block 0, through the other blocks.
+def propagate(w, h, prefix, heads, n_blocks, patch_block=0):
+    """Run last-token states h [alpha, d], given after patch_block, through the later blocks.
 
-    Returns [depth, alpha, d] for depths 0..n_blocks-1, then the final LayerNorm output.
+    Returns [depth, alpha, d] for the patch and every later block, then the final LayerNorm output.
     """
     stream = [h]
-    for l in range(1, n_blocks):
+    for l in range(patch_block + 1, n_blocks):
         k_pre, v_pre = prefix[l]
         q, k, v = qkv(w, l, h, heads)  # each alpha is an independent last token, not a sequence
         scale = math.sqrt(q.shape[-1])
@@ -110,6 +110,7 @@ def main():
     parser.add_argument("--dtype", choices=["float32", "float64"], default="float32")
     parser.add_argument("--n-alpha", type=int, default=257)
     parser.add_argument("--n-pairs", type=int, default=128)
+    parser.add_argument("--patch-block", type=int, default=0, help="interpolate after this block (0-indexed)")
     parser.add_argument("--out", type=Path, required=True, help="output .npz")
     args = parser.parse_args()
 
@@ -129,8 +130,10 @@ def main():
         with torch.no_grad():
             stream_a, prefix = run_prompt(w, torch.tensor(pair["ids_a"], device=device), heads, n_blocks)
             stream_b, _ = run_prompt(w, torch.tensor(pair["ids_b"], device=device), heads, n_blocks)
+            stream_a, stream_b = stream_a[args.patch_block :], stream_b[args.patch_block :]
             h_0, v_0 = interpolate(stream_a[0], stream_b[0], alpha, args.interp)
-            h, v = torch.func.jvp(lambda x: propagate(w, x, prefix, heads, n_blocks), (h_0.to(dtype),), (v_0.to(dtype),))
+            h, v = torch.func.jvp(lambda x: propagate(w, x, prefix, heads, n_blocks, args.patch_block),
+                                  (h_0.to(dtype),), (v_0.to(dtype),))
         h, v = h.double(), v.double()
         assert h.isfinite().all() and v.isfinite().all(), f"non-finite values in pair {i}"
 
@@ -147,7 +150,7 @@ def main():
     seconds = time.time() - start
 
     record = dict(
-        model=f"openai-community/{args.model}", revision=revision, patched_after_block=0, n_blocks=n_blocks,
+        model=f"openai-community/{args.model}", revision=revision, patched_after_block=args.patch_block, n_blocks=n_blocks,
         interp=args.interp, dtype=args.dtype, n_alpha=args.n_alpha, n_pairs=len(pairs),
         max_relative_endpoint_error=max(endpoint_error), seconds=round(seconds, 1),
         device=torch.cuda.get_device_name() if device == "cuda" else "cpu",
